@@ -43,6 +43,33 @@ registerRoute(
 
 /* ── Ciclo de vida ─────────────────────────────────────────────────────── */
 
+// O service worker da v1 guardava o site antigo em cache para sempre ("site-romantico-v1").
+// Se ele existir, este SW assume na hora (sem esperar o "Atualizar"), apaga o cache velho
+// e recarrega as abas abertas — que passam a mostrar a v2.
+const LEGACY_CACHE = /^site-romantico-v\d+$/;
+const hasLegacyCache = async () => (await caches.keys()).some((k) => LEGACY_CACHE.test(k));
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      if (await hasLegacyCache()) await self.skipWaiting();
+    })(),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const legacy = (await caches.keys()).filter((k) => LEGACY_CACHE.test(k));
+      if (!legacy.length) return;
+      await Promise.all(legacy.map((k) => caches.delete(k)));
+      await self.clients.claim();
+      const windows = await self.clients.matchAll({ type: 'window' });
+      await Promise.all(windows.map((w) => w.navigate(w.url).catch(() => null)));
+    })(),
+  );
+});
+
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') void self.skipWaiting();
   if (event.data?.type === 'CLEAR_DATA_CACHE') event.waitUntil(caches.delete(API_CACHE));

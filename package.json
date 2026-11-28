@@ -19,6 +19,7 @@
     "test": "vitest run",
     "setup": "tsx scripts/setup.ts",
     "hash-password": "tsx scripts/hash-password.ts",
+    "test-password": "tsx scripts/test-password.ts",
     "check:env": "tsx scripts/check-env.ts",
     "check:db": "tsx scripts/check-schema.ts",
     "icons": "node scripts/generate-icons.mjs"

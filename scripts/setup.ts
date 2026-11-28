@@ -8,6 +8,7 @@ import { randomBytes } from 'node:crypto';
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { generateVAPIDKeys } from 'web-push';
 import { hashPassword } from '../server/lib/security';
+import { askHidden } from './prompt';
 
 const ENV = '.env';
 if (!existsSync(ENV)) copyFileSync('.env.example', ENV);
@@ -22,38 +23,6 @@ const fillIfEmpty = (k: string, make: () => string) => {
   set(k, make());
   console.log(`  + ${k} gerado`);
 };
-
-function askHidden(question: string): Promise<string> {
-  return new Promise((resolve) => {
-    const stdin = process.stdin;
-    if (!stdin.isTTY) return resolve('');
-    process.stdout.write(question);
-    stdin.setRawMode(true);
-    stdin.resume();
-    stdin.setEncoding('utf8');
-    let value = '';
-    const onData = (ch: string) => {
-      if (ch === '\r' || ch === '\n' || ch === '\u0004') {
-        stdin.setRawMode(false);
-        stdin.pause();
-        stdin.off('data', onData);
-        process.stdout.write('\n');
-        resolve(value);
-      } else if (ch === '\u0003') {
-        process.exit(130);
-      } else if (ch === '\u007f' || ch === '\b') {
-        if (value) {
-          value = value.slice(0, -1);
-          process.stdout.write('\b \b');
-        }
-      } else {
-        value += ch;
-        process.stdout.write('•'.repeat(ch.length));
-      }
-    };
-    stdin.on('data', onData);
-  });
-}
 
 async function askPassword(label: string, optional: boolean): Promise<string | null> {
   for (;;) {

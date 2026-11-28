@@ -20,7 +20,7 @@ const passwordHashFor = (role: SessionClaims['r']) =>
 
 const cookieOptions = (): CookieOptions => ({
   httpOnly: true, // inacessível a JavaScript → imune a roubo via XSS
-  secure: env.appUrl.startsWith('https://'), // cookie só trafega por HTTPS quando o site é HTTPS
+  secure: env.httpsOnly, // cookie só trafega por HTTPS quando o site é HTTPS
   sameSite: 'strict', // não é enviado em requisições de outros sites (CSRF)
   path: '/',
   maxAge: env.SESSION_TTL_DAYS * 86_400_000,
@@ -73,10 +73,18 @@ export function sameOrigin(req: Request, _res: Response, next: NextFunction) {
   const site = req.get('sec-fetch-site');
   if (site && site !== 'same-origin' && site !== 'none') return next(new HttpError(403, 'Origem não permitida'));
 
+  // Compara só o domínio (host): atrás de proxies (Vercel, Render…) o protocolo visto
+  // pelo servidor pode ser http mesmo com o site em https.
   const origin = req.get('origin');
   if (origin) {
-    const allowed = new Set([env.appUrl, `${req.protocol}://${req.get('host')}`]);
-    if (!allowed.has(origin)) return next(new HttpError(403, 'Origem não permitida'));
+    let originHost: string;
+    try {
+      originHost = new URL(origin).host;
+    } catch {
+      return next(new HttpError(403, 'Origem não permitida'));
+    }
+    const allowed = new Set([new URL(env.appUrl).host, req.get('host')]);
+    if (!allowed.has(originHost)) return next(new HttpError(403, 'Origem não permitida'));
   }
   next();
 }

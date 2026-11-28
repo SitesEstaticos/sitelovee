@@ -15,7 +15,7 @@ import { pushRouter } from './routes/push';
 
 export function createApp({ dev }: { dev: boolean }): Express {
   const app = express();
-  const secure = !dev && env.appUrl.startsWith('https://');
+  const secure = !dev && env.httpsOnly;
   app.disable('x-powered-by');
   if (env.TRUST_PROXY) app.set('trust proxy', env.TRUST_PROXY);
 

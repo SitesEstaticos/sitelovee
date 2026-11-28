@@ -55,6 +55,10 @@ const schema = z.object({
 export type Env = z.infer<typeof schema> & {
   appUrl: string;
   pushEnabled: boolean;
+  /** Rodando na Vercel (variável VERCEL=1 definida pela própria plataforma). */
+  onVercel: boolean;
+  /** Site servido só por HTTPS (cookies Secure, HSTS). */
+  httpsOnly: boolean;
 };
 
 function load(): Env {
@@ -69,10 +73,16 @@ function load(): Env {
     process.exit(1);
   }
   const e = parsed.data;
+  const onVercel = Boolean(process.env.VERCEL);
+  const appUrl = (e.APP_URL ?? `http://localhost:${e.PORT}`).replace(/\/$/, '');
   return {
     ...e,
-    appUrl: (e.APP_URL ?? `http://localhost:${e.PORT}`).replace(/\/$/, ''),
+    // Na Vercel sempre há um proxy na frente (necessário para IP real e protocolo https).
+    TRUST_PROXY: e.TRUST_PROXY || (onVercel ? 1 : 0),
+    appUrl,
     pushEnabled: Boolean(e.VAPID_PUBLIC_KEY && e.VAPID_PRIVATE_KEY),
+    onVercel,
+    httpsOnly: onVercel || appUrl.startsWith('https://'),
   };
 }
 
