@@ -1,4 +1,5 @@
 /// <reference lib="webworker" />
+import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { clientsClaim } from 'workbox-core';
 import { ExpirationPlugin } from 'workbox-expiration';
 import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
@@ -37,7 +38,11 @@ registerRoute(
   ({ url, request }) => request.destination === 'image' && url.hostname === 'res.cloudinary.com',
   new CacheFirst({
     cacheName: 'fotos-v1',
-    plugins: [new ExpirationPlugin({ maxEntries: 150, maxAgeSeconds: 30 * 86400, purgeOnQuotaError: true })],
+    plugins: [
+      // <img> de outro domínio gera resposta "opaca" (status 0): precisa ser liberada explicitamente.
+      new CacheableResponsePlugin({ statuses: [0, 200] }),
+      new ExpirationPlugin({ maxEntries: 150, maxAgeSeconds: 30 * 86400, purgeOnQuotaError: true }),
+    ],
   }),
 );
 

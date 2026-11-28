@@ -8,7 +8,9 @@ export const CSP_DIRECTIVES: Record<string, string[]> = {
   'script-src-attr': ["'none'"],
   'style-src': ["'self'"],
   'img-src': ["'self'", 'data:', 'blob:', 'https://res.cloudinary.com'],
-  'connect-src': ["'self'", 'https://api.cloudinary.com'],
+  // res.cloudinary.com também aqui: o service worker baixa as fotos via fetch() para o
+  // cache offline, e dentro do SW isso é regido por connect-src (não por img-src).
+  'connect-src': ["'self'", 'https://api.cloudinary.com', 'https://res.cloudinary.com'],
   'font-src': ["'self'", 'data:'],
   'worker-src': ["'self'", 'blob:'],
   'manifest-src': ["'self'"],
