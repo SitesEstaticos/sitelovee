@@ -60,10 +60,14 @@ export async function buildReminders(today: string): Promise<Reminder[]> {
   return out;
 }
 
-export async function runScheduledChecks(now = new Date()): Promise<{ sent: string[] }> {
+/**
+ * @param ignoreHour true quando o próprio agendamento já define o horário
+ *                   (ex.: Vercel Cron diário); false para verificações frequentes.
+ */
+export async function runScheduledChecks(now = new Date(), { ignoreHour = false } = {}): Promise<{ sent: string[] }> {
   const { date, hour } = localNow(env.TIMEZONE, now);
   const sent: string[] = [];
-  if (hour < env.NOTIFY_HOUR || !env.pushEnabled) return { sent };
+  if ((!ignoreHour && hour < env.NOTIFY_HOUR) || !env.pushEnabled) return { sent };
 
   for (const r of await buildReminders(date)) {
     if (await db.claimNotificationKey(r.key)) {

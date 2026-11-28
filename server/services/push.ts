@@ -1,6 +1,7 @@
 import { sendNotification, WebPushError, type PushSubscription } from 'web-push';
 import type { PushAudience, PushPayload, Role } from '../../shared/types';
 import { env } from '../env';
+import { runInBackground } from '../lib/background';
 import * as db from './db';
 
 const AUDIENCE: Record<PushAudience, Role[]> = {
@@ -58,5 +59,5 @@ export async function notify(audience: PushAudience, payload: PushPayload, exclu
 /** Dispara sem bloquear a resposta HTTP; erros só vão para o log. */
 export function notifyInBackground(audience: PushAudience, payload: PushPayload, excludeEndpoint?: string) {
   if (!env.pushEnabled) return;
-  notify(audience, payload, excludeEndpoint).catch((err) => console.error('[push] erro:', err));
+  runInBackground(notify(audience, payload, excludeEndpoint), 'push');
 }

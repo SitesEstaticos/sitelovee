@@ -80,7 +80,32 @@ Push e instalação exigem HTTPS fora do `localhost`; use o deploy para testar e
 ## Produção / deploy
 
 O site agora tem um servidor, então **não roda mais no GitHub Pages**: hospedagem estática não guarda segredos.
-Funciona em Render, Railway, Fly.io ou qualquer VPS com Node.
+
+### Vercel (recomendado)
+
+Já está configurado (`vercel.json` + `scripts/build-vercel.ts`):
+
+- As páginas são servidas pela CDN da Vercel, com os mesmos headers de segurança (CSP etc.).
+- A API Express roda como uma *serverless function* empacotada num único arquivo.
+- As fotos sobem direto para o Cloudinary, então o limite de 4,5 MB por requisição da Vercel não atrapalha.
+- Os lembretes automáticos usam o **Vercel Cron**: todo dia às 12:00 UTC (9h de Brasília) é chamado `/api/cron/daily`. No plano Hobby, a Vercel executa em algum momento dentro dessa hora.
+
+Passo a passo:
+1. Envie o projeto para o GitHub. O `.env` não vai junto, porque está no `.gitignore`.
+2. Na Vercel: **Add New → Project → importe o repositório**. O preset já vem como "Other" pelo `vercel.json`, não precisa mudar.
+3. **Environment Variables**: cole o conteúdo do seu `.env` (a Vercel aceita colar o arquivo inteiro) e ajuste:
+   - `APP_URL=https://SEU-PROJETO.vercel.app` (ou o seu domínio)
+   - `TRUST_PROXY=1`
+   - `VAPID_SUBJECT=mailto:seu-email@...`
+   - `CRON_SECRET` **precisa** estar preenchido: a Vercel envia esse valor automaticamente ao chamar o cron.
+4. **Deploy**. Se a URL final for diferente do `APP_URL`, corrija a variável e faça **Redeploy**. Mudanças em variáveis só valem após um novo deploy.
+5. Confira em **Settings → Cron Jobs** se `/api/cron/daily` aparece.
+
+Para testar o build da Vercel localmente: `npm run build:vercel`, que gera `.vercel/output`.
+
+> Observação: na Vercel cada instância da função tem memória própria, então os limites de tentativas (rate limit) valem por instância. Mesmo assim, a senha continua protegida pelo hash scrypt, que é lento por natureza.
+
+### Outras hospedagens (Render, Railway, Fly.io, VPS)
 
 ```bash
 npm ci

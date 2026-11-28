@@ -3,6 +3,7 @@ import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import type { Foto, Page } from '../../shared/types';
 import { env } from '../env';
+import { runInBackground } from '../lib/background';
 import { badRequest, idParam, notFound, parse, pushOrigin } from '../lib/http';
 import { requireRole, requireSiteAccess } from '../middleware/auth';
 import {
@@ -126,6 +127,6 @@ photosRouter.post('/delete', requireRole('admin'), async (req, res) => {
 
   const deleted = await db.deletePhotos(rows.map((r) => r.id));
   // Remove os arquivos do Cloudinary depois do banco (falha aqui não deixa foto "fantasma" no site).
-  void destroyAssets(creds, publicIds);
+  runInBackground(destroyAssets(creds, publicIds), 'cloudinary');
   res.json({ deleted });
 });

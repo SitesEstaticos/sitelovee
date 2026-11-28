@@ -92,8 +92,22 @@ adminRouter.post('/backup', requireRole('admin'), async (req, res) => {
 
 export const cronRouter = Router();
 
-cronRouter.post('/tick', async (req, res) => {
-  const token = req.get('authorization')?.replace(/^Bearer\s+/i, '') ?? '';
+const requireCronSecret = (authorization: string | undefined) => {
+  const token = authorization?.replace(/^Bearer\s+/i, '') ?? '';
   if (!env.CRON_SECRET || !safeEqual(token, env.CRON_SECRET)) throw new HttpError(401, 'Não autorizado');
+};
+
+/** Para crons frequentes (ex.: a cada 30 min): só envia a partir de NOTIFY_HOUR. */
+cronRouter.all('/tick', async (req, res) => {
+  requireCronSecret(req.get('authorization'));
   res.json(await runScheduledChecks());
+});
+
+/**
+ * Para crons diários (Vercel Cron no plano Hobby chama via GET com
+ * "Authorization: Bearer $CRON_SECRET"): o horário é definido pelo agendamento.
+ */
+cronRouter.all('/daily', async (req, res) => {
+  requireCronSecret(req.get('authorization'));
+  res.json(await runScheduledChecks(new Date(), { ignoreHour: true }));
 });

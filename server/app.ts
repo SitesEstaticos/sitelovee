@@ -4,6 +4,7 @@ import express, { type Express } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import { env } from './env';
+import { CSP_DIRECTIVES } from './lib/csp';
 import { errorHandler } from './lib/http';
 import { attachSession, sameOrigin } from './middleware/auth';
 import { adminRouter, cronRouter } from './routes/admin';
@@ -26,20 +27,9 @@ export function createApp({ dev }: { dev: boolean }): Express {
         : {
             useDefaults: true,
             directives: {
-              defaultSrc: ["'self'"],
-              scriptSrc: ["'self'"],
-              styleSrc: ["'self'"],
-              imgSrc: ["'self'", 'data:', 'blob:', 'https://res.cloudinary.com'],
-              connectSrc: ["'self'", 'https://api.cloudinary.com'],
-              fontSrc: ["'self'", 'data:'],
-              workerSrc: ["'self'", 'blob:'],
-              manifestSrc: ["'self'"],
-              objectSrc: ["'none'"],
-              frameAncestors: ["'none'"],
-              baseUri: ["'self'"],
-              formAction: ["'self'"],
+              ...CSP_DIRECTIVES,
               // Só força HTTPS quando o site realmente roda em HTTPS (permite testar via http://IP-da-rede).
-              upgradeInsecureRequests: secure ? [] : null,
+              'upgrade-insecure-requests': secure ? [] : null,
             },
           },
       crossOriginEmbedderPolicy: false, // imagens do Cloudinary
