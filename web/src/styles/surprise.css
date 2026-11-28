@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Página Surpresa — experiência em tela cheia
+   ========================================================================== */
+
+.surprise-page {
+  min-height: 100dvh;
+  padding: 0 !important;
+  color: #fff;
+  background:
+    radial-gradient(40rem 30rem at 20% 10%, rgb(255 190 210 / 0.35), transparent 60%),
+    radial-gradient(40rem 30rem at 90% 90%, rgb(220 170 100 / 0.3), transparent 60%),
+    linear-gradient(155deg, #3d0b1f 0%, #7d1d40 45%, #b4466a 100%);
+  overflow-x: hidden;
+}
+
+.hearts-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.surprise {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: calc(2rem + env(safe-area-inset-top)) 1.25rem calc(2rem + env(safe-area-inset-bottom));
+}
+
+.surprise__card {
+  width: min(100%, 40rem);
+  text-align: center;
+}
+
+.surprise__gift {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  margin: 0 auto;
+  padding: var(--space-6);
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.surprise__gift .icon {
+  width: 7rem;
+  height: 7rem;
+  stroke-width: 1.1;
+  filter: drop-shadow(0 12px 30px rgb(0 0 0 / 0.35));
+  animation: wiggle 2.4s ease-in-out infinite;
+}
+.surprise__gift:hover .icon {
+  animation-duration: 0.9s;
+}
+
+@keyframes wiggle {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  75% {
+    transform: rotate(-8deg) scale(1.05);
+  }
+  85% {
+    transform: rotate(8deg) scale(1.05);
+  }
+  92% {
+    transform: rotate(-4deg);
+  }
+}
+
+.surprise__content {
+  padding: clamp(2rem, 1.5rem + 3vw, 3.5rem) clamp(1.25rem, 1rem + 3vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.5);
+  animation: reveal 900ms var(--ease-spring) both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+    filter: blur(6px);
+  }
+}
+
+.surprise__eyebrow {
+  color: #ffd9a8;
+}
+.surprise__title {
+  margin-top: var(--space-3);
+  font-size: clamp(2.6rem, 2rem + 4vw, 4.6rem);
+  font-style: italic;
+  font-weight: 500;
+}
+.surprise__message {
+  margin-top: var(--space-5);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.15rem + 1vw, 1.9rem);
+  line-height: 1.45;
+  white-space: pre-line;
+  color: rgb(255 255 255 / 0.95);
+}
+.surprise__sign {
+  margin-top: var(--space-6);
+  font-style: italic;
+  color: rgb(255 255 255 / 0.8);
+}
+.surprise__sign span {
+  font-family: var(--font-display);
+  font-size: 1.3em;
+  font-weight: 600;
+}
+.surprise__back {
+  margin-top: var(--space-6);
+  --btn-bg: #fff;
+  --btn-fg: #7d1d40;
+  --btn-border: transparent;
+}
+.surprise__back:hover {
+  --btn-bg: #fff4f7;
+}
+
+/* Revelação em cascata */
+.surprise__content > * {
+  animation: rise 700ms var(--ease) both;
+}
+.surprise__content > :nth-child(2) {
+  animation-delay: 150ms;
+}
+.surprise__content > :nth-child(3) {
+  animation-delay: 450ms;
+}
+.surprise__content > :nth-child(4) {
+  animation-delay: 800ms;
+}
+.surprise__content > :nth-child(5) {
+  animation-delay: 1000ms;
+}

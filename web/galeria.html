@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+<!-- @include head -->
+    <link rel="stylesheet" href="/src/styles/gallery.css" />
+    <title>Galeria · Nosso Amor</title>
+    <meta name="description" content="Todos os momentos especiais que vivemos juntos." />
+    <script type="module" src="/src/pages/gallery.ts"></script>
+  </head>
+  <body data-page="galeria">
+<!-- @include header -->
+
+    <main id="main" class="container">
+      <section class="page-hero">
+        <span class="eyebrow">Galeria</span>
+        <h1>Nossos momentos</h1>
+        <p>Cada foto guarda um pedacinho da nossa história.</p>
+      </section>
+
+      <div class="gallery-toolbar">
+        <span class="chip" data-total>Carregando…</span>
+        <button class="btn btn--primary" type="button" data-upload hidden><svg class="icon"><use href="#i-upload" /></svg>Enviar fotos</button>
+      </div>
+
+      <ul class="gallery" data-gallery aria-label="Fotos"></ul>
+      <div class="gallery-sentinel" data-sentinel aria-hidden="true"></div>
+    </main>
+
+    <dialog class="lightbox" data-lightbox aria-label="Visualizar foto">
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" data-lb-img alt="" />
+        <figcaption class="lightbox__caption" data-lb-caption></figcaption>
+      </figure>
+      <div class="lightbox__bar">
+        <span class="lightbox__counter" data-lb-counter></span>
+        <button class="lightbox__btn" type="button" data-lb-close aria-label="Fechar"><svg class="icon"><use href="#i-x" /></svg></button>
+      </div>
+      <button class="lightbox__btn lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Foto anterior"><svg class="icon"><use href="#i-chevron-left" /></svg></button>
+      <button class="lightbox__btn lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Próxima foto"><svg class="icon"><use href="#i-chevron-right" /></svg></button>
+    </dialog>
+
+<!-- @include footer -->
+  </body>
+</html>

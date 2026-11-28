@@ -1,0 +1,20 @@
+# Dependências e caches
+node_modules/
+.pnpm-store/
+.vite/
+*.tsbuildinfo
+
+# Build
+dist/
+dev-dist/
+
+# Segredos — NUNCA versionar
+.env
+.env.*
+!.env.example
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.log
+coverage/

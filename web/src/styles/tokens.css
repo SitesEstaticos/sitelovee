@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Design tokens — paleta vinho/creme com detalhes dourados.
+   Tema: segue o sistema; o usuário pode fixar claro/escuro (data-theme).
+   ========================================================================== */
+
+:root {
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(0.98rem, 0.95rem + 0.2vw, 1.06rem);
+  --step-1: clamp(1.18rem, 1.1rem + 0.4vw, 1.35rem);
+  --step-2: clamp(1.45rem, 1.3rem + 0.8vw, 1.85rem);
+  --step-3: clamp(1.9rem, 1.6rem + 1.5vw, 2.75rem);
+  --step-4: clamp(2.5rem, 1.9rem + 3vw, 4.4rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --dur: 220ms;
+
+  --header-h: 64px;
+  --tabbar-h: 68px;
+  --container: 1120px;
+
+  /* Claro (padrão) */
+  --bg: #fbf7f4;
+  --bg-glow-1: rgb(214 112 146 / 0.14);
+  --bg-glow-2: rgb(200 154 90 / 0.12);
+  --surface: #ffffff;
+  --surface-2: #f6efeb;
+  --surface-glass: rgb(255 252 250 / 0.74);
+  --text: #2a1820;
+  --text-muted: #77636b;
+  --text-subtle: #a39097;
+  --border: #eddfe2;
+  --border-strong: #dcc8ce;
+  --primary: #9a2b4f;
+  --primary-hover: #82203f;
+  --primary-soft: #f7e4ea;
+  --on-primary: #ffffff;
+  --gold: #b0844a;
+  --gold-soft: #f6ecdc;
+  --success: #2c7a57;
+  --warning: #a86a12;
+  --danger: #b3263d;
+  --focus: rgb(154 43 79 / 0.35);
+  --shadow-sm: 0 1px 2px rgb(70 20 40 / 0.06), 0 1px 1px rgb(70 20 40 / 0.03);
+  --shadow-md: 0 10px 30px -12px rgb(90 20 45 / 0.22), 0 2px 6px rgb(90 20 45 / 0.05);
+  --shadow-lg: 0 30px 70px -24px rgb(90 20 45 / 0.38);
+  --overlay: rgb(25 8 15 / 0.55);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #120b0f;
+    --bg-glow-1: rgb(190 70 110 / 0.16);
+    --bg-glow-2: rgb(200 154 90 / 0.07);
+    --surface: #1b1217;
+    --surface-2: #22161c;
+    --surface-glass: rgb(24 15 20 / 0.72);
+    --text: #f6eaee;
+    --text-muted: #bca7af;
+    --text-subtle: #8a757d;
+    --border: #2f2028;
+    --border-strong: #432f39;
+    --primary: #e57f9f;
+    --primary-hover: #f09ab5;
+    --primary-soft: #3a1a27;
+    --on-primary: #22080f;
+    --gold: #dcb57c;
+    --gold-soft: #2f2416;
+    --success: #5cc79a;
+    --warning: #e3ab52;
+    --danger: #f0798c;
+    --focus: rgb(229 127 159 / 0.45);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 12px 30px -12px rgb(0 0 0 / 0.65);
+    --shadow-lg: 0 30px 70px -20px rgb(0 0 0 / 0.75);
+    --overlay: rgb(5 2 4 / 0.7);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #120b0f;
+  --bg-glow-1: rgb(190 70 110 / 0.16);
+  --bg-glow-2: rgb(200 154 90 / 0.07);
+  --surface: #1b1217;
+  --surface-2: #22161c;
+  --surface-glass: rgb(24 15 20 / 0.72);
+  --text: #f6eaee;
+  --text-muted: #bca7af;
+  --text-subtle: #8a757d;
+  --border: #2f2028;
+  --border-strong: #432f39;
+  --primary: #e57f9f;
+  --primary-hover: #f09ab5;
+  --primary-soft: #3a1a27;
+  --on-primary: #22080f;
+  --gold: #dcb57c;
+  --gold-soft: #2f2416;
+  --success: #5cc79a;
+  --warning: #e3ab52;
+  --danger: #f0798c;
+  --focus: rgb(229 127 159 / 0.45);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 12px 30px -12px rgb(0 0 0 / 0.65);
+  --shadow-lg: 0 30px 70px -20px rgb(0 0 0 / 0.75);
+  --overlay: rgb(5 2 4 / 0.7);
+  color-scheme: dark;
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+<!-- @include head -->
+    <link rel="stylesheet" href="/src/styles/admin.css" />
+    <title>Painel · Nosso Amor</title>
+    <script type="module" src="/src/pages/admin.ts"></script>
+  </head>
+  <body data-page="admin">
+<!-- @include header -->
+
+    <main id="main" class="container">
+      <div class="admin-head">
+        <div>
+          <span class="eyebrow">Painel</span>
+          <h1>Cuidando do nosso cantinho</h1>
+        </div>
+      </div>
+
+      <nav class="segmented admin-tabs" role="tablist" aria-label="Seções do painel">
+        <button class="segmented__item" role="tab" data-tab="config" aria-controls="tab-config"><svg class="icon"><use href="#i-settings" /></svg>Geral</button>
+        <button class="segmented__item" role="tab" data-tab="fotos" aria-controls="tab-fotos"><svg class="icon"><use href="#i-image" /></svg>Fotos</button>
+        <button class="segmented__item" role="tab" data-tab="recadinhos" aria-controls="tab-recadinhos"><svg class="icon"><use href="#i-mail" /></svg>Recadinhos <span class="count-badge" data-pending hidden></span></button>
+        <button class="segmented__item" role="tab" data-tab="agenda" aria-controls="tab-agenda"><svg class="icon"><use href="#i-calendar" /></svg>Agenda</button>
+        <button class="segmented__item" role="tab" data-tab="notificacoes" aria-controls="tab-notificacoes"><svg class="icon"><use href="#i-bell" /></svg>Notificações</button>
+        <button class="segmented__item" role="tab" data-tab="backup" aria-controls="tab-backup"><svg class="icon"><use href="#i-database" /></svg>Backup</button>
+      </nav>
+
+      <!-- Geral -->
+      <section class="tab-panel" id="tab-config" role="tabpanel" hidden>
+        <form class="card" id="config-form" novalidate>
+          <h2 class="card__title"><svg class="icon"><use href="#i-heart" /></svg>Nossa história</h2>
+          <p class="card__desc">Essas datas alimentam os contadores da página inicial e os lembretes automáticos.</p>
+          <label class="field">
+            <span class="field__label">Nome do casal</span>
+            <input class="input" name="nome_casal" maxlength="120" required placeholder="Ex.: Ana &amp; Pedro" />
+          </label>
+          <div class="form-grid">
+            <label class="field">
+              <span class="field__label">Início do relacionamento</span>
+              <input class="input" type="date" name="inicio_relacionamento" required />
+            </label>
+            <label class="field">
+              <span class="field__label">Última vez que nos vimos</span>
+              <input class="input" type="date" name="ultima_vez_vistos" required />
+            </label>
+            <label class="field">
+              <span class="field__label">Próximo encontro</span>
+              <input class="input" type="date" name="proximo_encontro" required />
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">Mensagem da página Surpresa</span>
+            <textarea class="textarea" name="mensagem_surpresa" maxlength="1000" placeholder="Você é o amor da minha vida…"></textarea>
+            <span class="field__hint"><span>Exibida quando não houver data especial no dia.</span></span>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit"><svg class="icon"><use href="#i-check" /></svg>Salvar</button>
+            <button class="btn btn--ghost" type="button" data-met-today><svg class="icon"><use href="#i-heart" /></svg>Nos vimos hoje</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Fotos -->
+      <section class="tab-panel" id="tab-fotos" role="tabpanel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card__title"><svg class="icon"><use href="#i-image" /></svg>Fotos <span class="chip" data-photo-total></span></h2>
+              <p class="muted">Envie várias de uma vez — elas são otimizadas no seu aparelho antes de subir.</p>
+            </div>
+            <button class="btn btn--primary" type="button" data-upload><svg class="icon"><use href="#i-upload" /></svg>Enviar fotos</button>
+          </div>
+          <div class="selection-bar" data-selection-bar hidden>
+            <span data-selection-count></span>
+            <div class="row">
+              <button class="btn btn--ghost btn--sm" type="button" data-select-all>Selecionar todas</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-select-none>Limpar</button>
+              <button class="btn btn--danger btn--sm" type="button" data-delete-selected><svg class="icon"><use href="#i-trash" /></svg>Excluir</button>
+            </div>
+          </div>
+          <ul class="photo-grid" data-photos></ul>
+          <div class="center mt-4"><button class="btn btn--soft" type="button" data-photos-more hidden>Carregar mais</button></div>
+        </div>
+      </section>
+
+      <!-- Recadinhos -->
+      <section class="tab-panel" id="tab-recadinhos" role="tabpanel" hidden>
+        <div class="admin-grid">
+          <form class="card" id="my-note-form" novalidate>
+            <h2 class="card__title"><svg class="icon"><use href="#i-send" /></svg>Escrever recadinho</h2>
+            <p class="card__desc">Publicado na hora, assinado como “Eu”.</p>
+            <label class="field">
+              <span class="sr-only">Mensagem</span>
+              <textarea class="textarea" name="mensagem" maxlength="200" required placeholder="Escreva algo especial…"></textarea>
+            </label>
+            <button class="btn btn--primary btn--block" type="submit">Publicar</button>
+          </form>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card__title"><svg class="icon"><use href="#i-mail" /></svg>Mural</h2>
+              <div class="segmented" role="tablist" aria-label="Filtro">
+                <button class="segmented__item" type="button" data-filter="pending" aria-selected="true">Pendentes</button>
+                <button class="segmented__item" type="button" data-filter="all" aria-selected="false">Todos</button>
+              </div>
+            </div>
+            <div class="list" data-messages></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agenda -->
+      <section class="tab-panel" id="tab-agenda" role="tabpanel" hidden>
+        <div class="admin-grid">
+          <form class="card" id="agenda-form" novalidate>
+            <h2 class="card__title"><svg class="icon"><use href="#i-calendar" /></svg>Nova data especial</h2>
+            <p class="card__desc">No dia, todos recebem uma notificação e a página Surpresa mostra sua mensagem.</p>
+            <label class="field">
+              <span class="field__label">Título</span>
+              <input class="input" name="titulo" maxlength="120" required placeholder="Ex.: Nosso aniversário" />
+            </label>
+            <label class="field">
+              <span class="field__label">Data</span>
+              <input class="input" type="date" name="data" required />
+            </label>
+            <label class="field">
+              <span class="field__label">Mensagem (opcional)</span>
+              <textarea class="textarea" name="mensagem" maxlength="1000" placeholder="Uma mensagem para esse dia…"></textarea>
+            </label>
+            <button class="btn btn--primary btn--block" type="submit"><svg class="icon"><use href="#i-plus" /></svg>Adicionar</button>
+          </form>
+          <div class="card">
+            <h2 class="card__title"><svg class="icon"><use href="#i-sparkles" /></svg>Datas cadastradas</h2>
+            <div class="list mt-4" data-agenda></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notificações -->
+      <section class="tab-panel" id="tab-notificacoes" role="tabpanel" hidden>
+        <div class="admin-grid">
+          <form class="card" id="push-form" novalidate>
+            <h2 class="card__title"><svg class="icon"><use href="#i-bell" /></svg>Enviar notificação</h2>
+            <p class="card__desc">Chega na tela do celular, mesmo com o app fechado. Ideal para um “bom dia, meu amor ☀️”.</p>
+            <label class="field">
+              <span class="field__label">Título</span>
+              <input class="input" name="title" maxlength="80" required value="Pensando em você 💭" />
+            </label>
+            <label class="field">
+              <span class="field__label">Mensagem</span>
+              <textarea class="textarea" name="body" maxlength="240" required placeholder="Escreva sua mensagem…"></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label">Para quem</span>
+              <select class="select" name="audience">
+                <option value="members">Nós dois (perfis com login)</option>
+                <option value="all">Todos os inscritos</option>
+                <option value="admins">Só administradores (teste)</option>
+              </select>
+            </label>
+            <button class="btn btn--primary btn--block" type="submit"><svg class="icon"><use href="#i-send" /></svg>Enviar agora</button>
+          </form>
+          <div class="card">
+            <h2 class="card__title"><svg class="icon"><use href="#i-sparkles" /></svg>Automáticas</h2>
+            <p class="card__desc">O servidor envia sozinho, uma vez por dia, no horário configurado:</p>
+            <ul class="feature-list">
+              <li><b>Recadinho novo</b> — para vocês dois; pendentes chegam só para o admin.</li>
+              <li><b>Fotos novas</b> — um aviso por lote enviado, com a primeira foto.</li>
+              <li><b>Datas da agenda</b> — no próprio dia, abrindo a página Surpresa.</li>
+              <li><b>Mêsversário e aniversário</b> — calculados pela data de início.</li>
+              <li><b>Reencontro</b> — na véspera e no dia do próximo encontro.</li>
+            </ul>
+            <div class="row mt-4" data-push-status></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Backup -->
+      <section class="tab-panel" id="tab-backup" role="tabpanel" hidden>
+        <div class="admin-grid">
+          <div class="card">
+            <h2 class="card__title"><svg class="icon"><use href="#i-download" /></svg>Exportar</h2>
+            <p class="card__desc">Baixe um arquivo JSON com configurações, recadinhos, agenda e endereços das fotos.</p>
+            <a class="btn btn--soft btn--block" href="/api/admin/backup" download><svg class="icon"><use href="#i-download" /></svg>Baixar backup</a>
+          </div>
+          <div class="card">
+            <h2 class="card__title"><svg class="icon"><use href="#i-upload" /></svg>Importar</h2>
+            <p class="card__desc">Restaura um backup (também aceita os da versão antiga). Fotos repetidas são ignoradas.</p>
+            <input type="file" accept="application/json,.json" class="sr-only" id="import-file" />
+            <label class="btn btn--soft btn--block" for="import-file"><svg class="icon"><use href="#i-upload" /></svg>Escolher arquivo</label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+<!-- @include footer -->
+  </body>
+</html>

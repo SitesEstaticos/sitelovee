@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Painel administrativo
+   ========================================================================== */
+
+.admin-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 var(--space-5);
+}
+.admin-head h1 {
+  font-size: var(--step-3);
+  margin-top: var(--space-2);
+}
+
+.admin-tabs {
+  position: sticky;
+  top: calc(var(--header-h) + env(safe-area-inset-top) + 0.5rem);
+  z-index: 10;
+  margin-bottom: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+.admin-tabs .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.tab-panel {
+  animation: rise 300ms var(--ease) both;
+}
+
+.admin-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(18rem, 24rem) 1fr;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+.card-head .card__title {
+  margin-bottom: var(--space-1);
+}
+
+/* ── Fotos ─────────────────────────────────────────────────────────────── */
+
+.selection-bar {
+  position: sticky;
+  top: calc(var(--header-h) + 4.25rem);
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+
+.photo-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-2);
+}
+.photo-card {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-2);
+  animation: rise 300ms var(--ease) both;
+}
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur) var(--ease);
+}
+.photo-card__select {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+  appearance: none;
+  border-radius: inherit;
+  transition: box-shadow var(--dur);
+}
+.photo-card__select:checked {
+  box-shadow: inset 0 0 0 3px var(--primary);
+  background: rgb(154 43 79 / 0.18);
+}
+.photo-card__select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.photo-card__tick {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgb(0 0 0 / 0.25);
+  color: transparent;
+  pointer-events: none;
+  transition: background var(--dur);
+}
+.photo-card__tick .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+.photo-card__select:checked ~ .photo-card__tick {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.photo-card__caption-btn {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  opacity: 0;
+  transition: opacity var(--dur);
+}
+.photo-card:hover .photo-card__caption-btn,
+.photo-card__caption-btn:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .photo-card__caption-btn {
+    opacity: 1;
+  }
+}
+.photo-card__caption-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── Listas ────────────────────────────────────────────────────────────── */
+
+.feature-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+.feature-list b {
+  color: var(--text);
+}
+.list-item__quote {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

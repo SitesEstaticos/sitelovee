@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Galeria + lightbox
+   ========================================================================== */
+
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr));
+  grid-auto-flow: dense;
+  gap: clamp(6px, 1vw, 14px);
+}
+@media (min-width: 760px) {
+  /* Destaques: algumas fotos ocupam 2×2 para dar ritmo à grade */
+  .gallery__item:nth-child(7n + 1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+.gallery__item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-2);
+  animation: rise 400ms var(--ease) both;
+}
+.gallery__item button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 600ms var(--ease),
+    opacity 400ms var(--ease);
+  opacity: 0;
+}
+.gallery__item img[data-loaded='true'] {
+  opacity: 1;
+}
+.gallery__item:hover img {
+  transform: scale(1.05);
+}
+.gallery__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+.gallery__item--new {
+  animation: pop-in 500ms var(--ease-spring) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.gallery-sentinel {
+  height: 1px;
+}
+.gallery-loading {
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--primary-soft);
+  border-top-color: var(--primary);
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Lightbox ──────────────────────────────────────────────────────────── */
+
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(10 4 7 / 0.96);
+  color: #fff;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.lightbox::backdrop {
+  background: transparent;
+}
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+  animation: fade-in 200ms var(--ease);
+}
+.lightbox__figure {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  gap: var(--space-3);
+  max-width: 100%;
+  max-height: 100%;
+  padding: calc(3.5rem + env(safe-area-inset-top)) var(--space-4) calc(3rem + env(safe-area-inset-bottom));
+}
+.lightbox__img {
+  max-width: min(100%, 1400px);
+  max-height: calc(100dvh - 9rem);
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+  transition: opacity 200ms var(--ease);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.lightbox__img[data-loading='true'] {
+  opacity: 0.35;
+}
+.lightbox__caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-1);
+  text-align: center;
+  color: rgb(255 255 255 / 0.85);
+}
+.lightbox__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.75rem;
+}
+.lightbox__counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.7);
+}
+.lightbox__btn {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  transition: background var(--dur);
+}
+.lightbox__btn:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+.lightbox__nav--prev {
+  left: 1rem;
+}
+.lightbox__nav--next {
+  right: 1rem;
+}
+@media (hover: none) {
+  .lightbox__nav {
+    display: none;
+  }
+}

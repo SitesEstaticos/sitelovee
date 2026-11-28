@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+<!-- @include head -->
+    <link rel="stylesheet" href="/src/styles/surprise.css" />
+    <title>Uma surpresa para você ♥</title>
+    <script type="module" src="/src/pages/surprise.ts"></script>
+  </head>
+  <body data-page="surpresa" class="surprise-page">
+<!-- @include sprite -->
+    <canvas class="hearts-canvas" data-canvas aria-hidden="true"></canvas>
+
+    <main id="main" class="surprise">
+      <div class="surprise__card" data-card>
+        <button class="surprise__gift" type="button" data-open aria-label="Abrir a surpresa">
+          <svg class="icon"><use href="#i-gift" /></svg>
+          <span>Toque para abrir</span>
+        </button>
+
+        <div class="surprise__content" data-content hidden>
+          <span class="eyebrow surprise__eyebrow" data-eyebrow>Para você</span>
+          <h1 class="surprise__title" data-title>Surpresa!</h1>
+          <p class="surprise__message" data-message></p>
+          <p class="surprise__sign">Com todo o meu amor, <span data-couple-name></span></p>
+          <a class="btn btn--lg surprise__back" href="/"><svg class="icon"><use href="#i-home" /></svg>Voltar ao início</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="toasts" role="region" aria-label="Notificações" aria-live="polite"></div>
+  </body>
+</html>

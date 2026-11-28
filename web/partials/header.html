@@ -1,0 +1,61 @@
+<!-- @include sprite -->
+    <a class="sr-only" href="#main">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="Início">
+          <img class="brand__mark" src="/icons/icon-192.png" alt="" width="34" height="34" />
+          <span class="brand__name" data-couple-name>Nosso Amor</span>
+        </a>
+
+        <nav class="nav" aria-label="Principal">
+          <a class="nav__link" data-nav="home" href="/"><svg class="icon"><use href="#i-home" /></svg>Início</a>
+          <a class="nav__link" data-nav="galeria" href="/galeria"><svg class="icon"><use href="#i-image" /></svg>Galeria</a>
+          <a class="nav__link" data-nav="surpresa" href="/surpresa"><svg class="icon"><use href="#i-gift" /></svg>Surpresa</a>
+          <a class="nav__link" data-nav="admin" data-min-role="admin" href="/admin" hidden><svg class="icon"><use href="#i-settings" /></svg>Painel</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="btn btn--ghost btn--icon" type="button" data-action="install" title="Instalar no celular" aria-label="Instalar aplicativo" hidden>
+            <svg class="icon"><use href="#i-phone" /></svg>
+          </button>
+          <button class="btn btn--ghost btn--icon" type="button" data-action="push" title="Notificações" aria-label="Ativar notificações" hidden>
+            <svg class="icon"><use href="#i-bell" /></svg>
+          </button>
+          <button class="btn btn--ghost btn--icon" type="button" data-action="theme" title="Alternar tema" aria-label="Alternar tema claro/escuro">
+            <svg class="icon"><use href="#i-moon" /></svg>
+          </button>
+          <button class="btn btn--ghost btn--icon" type="button" data-action="login" title="Entrar" aria-label="Entrar">
+            <svg class="icon"><use href="#i-log-in" /></svg>
+          </button>
+          <button class="btn btn--ghost btn--icon" type="button" data-action="logout" title="Sair" aria-label="Sair" hidden>
+            <svg class="icon"><use href="#i-log-out" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabbar" aria-label="Navegação">
+      <a class="tabbar__link" data-nav="home" href="/"><svg class="icon"><use href="#i-home" /></svg>Início</a>
+      <a class="tabbar__link" data-nav="galeria" href="/galeria"><svg class="icon"><use href="#i-image" /></svg>Galeria</a>
+      <a class="tabbar__link" data-nav="surpresa" href="/surpresa"><svg class="icon"><use href="#i-gift" /></svg>Surpresa</a>
+      <a class="tabbar__link" data-nav="admin" href="/admin"><svg class="icon"><use href="#i-settings" /></svg>Painel</a>
+    </nav>
+
+    <dialog class="dialog dialog--center" id="login-dialog" aria-labelledby="login-title">
+      <form class="dialog__body" id="login-form" novalidate>
+        <div class="dialog__head">
+          <h2 id="login-title">Entrar</h2>
+          <button class="btn btn--ghost btn--icon" type="button" data-close aria-label="Fechar"><svg class="icon"><use href="#i-x" /></svg></button>
+        </div>
+        <p class="dialog__text">Digite a senha de vocês para acessar a área reservada.</p>
+        <input type="text" name="username" autocomplete="username" value="nosso-amor" hidden />
+        <label class="field">
+          <span class="field__label">Senha</span>
+          <input class="input" type="password" name="password" autocomplete="current-password" required maxlength="256" />
+        </label>
+        <button class="btn btn--primary btn--block btn--lg" type="submit">Entrar</button>
+      </form>
+    </dialog>
+
+    <div class="toasts" role="region" aria-label="Notificações" aria-live="polite"></div>

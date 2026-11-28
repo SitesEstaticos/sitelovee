@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+<!-- @include head -->
+    <link rel="stylesheet" href="/src/styles/home.css" />
+    <title>Nosso Amor</title>
+    <meta name="description" content="Nossa história, nossas fotos e recadinhos." />
+    <script type="module" src="/src/pages/home.ts"></script>
+  </head>
+  <body data-page="home">
+<!-- @include header -->
+
+    <main id="main" class="container">
+      <section class="hero">
+        <span class="eyebrow" data-since>Nossa história</span>
+        <h1 class="hero__title" data-couple-name>Nosso Amor</h1>
+        <p class="hero__lead">Uma celebração de cada dia ao seu lado.</p>
+      </section>
+
+      <section class="counters" aria-label="Contadores do relacionamento">
+        <article class="counter counter--feature">
+          <span class="counter__label"><svg class="icon"><use href="#i-heart" /></svg>Juntos há</span>
+          <div class="counter__value"><span data-c="together-days">—</span><small>dias</small></div>
+          <p class="counter__detail" data-c="together-detail">&nbsp;</p>
+          <p class="counter__clock" data-c="together-clock" aria-hidden="true">00:00:00</p>
+        </article>
+        <article class="counter">
+          <span class="counter__label"><svg class="icon"><use href="#i-clock" /></svg>Sem nos ver há</span>
+          <div class="counter__value"><span data-c="apart-days">—</span><small>dias</small></div>
+          <p class="counter__detail" data-c="apart-detail">&nbsp;</p>
+        </article>
+        <article class="counter">
+          <span class="counter__label"><svg class="icon"><use href="#i-calendar" /></svg><span data-c="next-label">Faltam para nos vermos</span></span>
+          <div class="counter__value"><span data-c="next-days">—</span><small data-c="next-unit">dias</small></div>
+          <p class="counter__clock" data-c="next-clock" aria-hidden="true">00:00:00</p>
+          <div class="progress" title="Progresso até o reencontro"><div class="progress__bar" data-c="next-progress"></div></div>
+          <p class="counter__detail" data-c="next-date">&nbsp;</p>
+        </article>
+      </section>
+
+      <section class="section" id="momentos" aria-labelledby="momentos-title">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Galeria</span>
+            <h2 id="momentos-title">Nossos momentos</h2>
+          </div>
+          <a class="btn btn--soft" href="/galeria">Ver todas<svg class="icon"><use href="#i-chevron-right" /></svg></a>
+        </div>
+        <div class="slideshow" data-slideshow tabindex="0" aria-roledescription="carrossel" aria-label="Fotos do casal">
+          <div class="slideshow__track" data-track><div class="slideshow__skeleton skeleton"></div></div>
+          <button class="slideshow__nav slideshow__nav--prev" type="button" data-prev aria-label="Foto anterior" hidden><svg class="icon"><use href="#i-chevron-left" /></svg></button>
+          <button class="slideshow__nav slideshow__nav--next" type="button" data-next aria-label="Próxima foto" hidden><svg class="icon"><use href="#i-chevron-right" /></svg></button>
+          <div class="slideshow__dots" data-dots role="tablist" aria-label="Escolher foto"></div>
+        </div>
+      </section>
+
+      <section class="section" id="datas" aria-labelledby="datas-title" hidden>
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Agenda</span>
+            <h2 id="datas-title">Datas especiais</h2>
+          </div>
+        </div>
+        <ol class="timeline" data-agenda></ol>
+      </section>
+
+      <section class="section" id="recadinhos" aria-labelledby="recadinhos-title">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Mural</span>
+            <h2 id="recadinhos-title">Recadinhos do coração</h2>
+            <p>Palavras pequenas para guardar para sempre.</p>
+          </div>
+        </div>
+        <div class="notes-layout">
+          <form class="card card--elevated note-form" id="note-form" novalidate>
+            <h3 class="card__title"><svg class="icon"><use href="#i-mail" /></svg>Deixe um recadinho</h3>
+            <p class="card__desc" data-note-hint>Ele aparece no mural depois de aprovado.</p>
+            <label class="field">
+              <span class="sr-only">Mensagem</span>
+              <textarea class="textarea" name="mensagem" maxlength="200" required placeholder="Escreva algo especial…"></textarea>
+              <span class="field__hint"><span>Máximo de 200 caracteres</span><span data-count>0/200</span></span>
+            </label>
+            <button class="btn btn--primary btn--block" type="submit"><svg class="icon"><use href="#i-send" /></svg>Enviar recadinho</button>
+          </form>
+          <div class="notes" data-notes aria-live="polite">
+            <div class="note skeleton"></div>
+            <div class="note skeleton"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+<!-- @include footer -->
+  </body>
+</html>

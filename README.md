@@ -1,197 +1,163 @@
-# 💕 Site Romântico - Nosso Amor
+# 💖 Nosso Amor — v2
 
-Um site romântico e responsivo criado em **HTML, CSS e JavaScript puro**, utilizando **Supabase** para gerenciamento de dados e **Cloudinary** para armazenamento de imagens. Perfeito para celebrar o amor de um casal com funcionalidades como slideshow de fotos, recadinhos, contadores de tempo e muito mais!
+Site romântico do casal, instalável no celular (PWA): contadores ao vivo, galeria com **upload múltiplo**,
+mural de recadinhos com moderação, agenda de datas especiais, página Surpresa e **notificações push**.
 
-## ✨ Características Principais
-
-- **📱 Responsivo**: Funciona perfeitamente em desktop, tablet e mobile
-- **🎨 Design Elegante**: Interface minimalista com tema claro/escuro
-- **📸 Slideshow de Fotos**: Exibição automática de fotos com efeito fade
-- **🖼️ Galeria Interativa**: Grid de fotos com lightbox em tela cheia
-- **⏱️ Contadores de Tempo**: Mostra quanto tempo estão juntos, sem se ver e até o próximo encontro
-- **💌 Recadinhos**: Mural de mensagens do casal com aprovação
-- **🗓️ Agenda**: Datas especiais com mensagens personalizadas
-- **🎁 Tela Surpresa**: Mensagem romântica com animações
-- **🔐 Administração**: Painel completo para gerenciar todo o conteúdo
-- **💾 Backup**: Exportar e importar dados em JSON
-- **🌙 Modo Noturno**: Tema escuro para conforto visual
-- **📱 PWA**: Funciona como aplicativo instalável no celular
-- **🚀 Hospedagem Gratuita**: Compatível com GitHub Pages
-
-## 📋 Requisitos
-
-- Uma conta no **Supabase** (gratuita)
-- Uma conta no **Cloudinary** (gratuita)
-- Uma conta no **GitHub** (gratuita)
-- Um navegador moderno (Chrome, Firefox, Safari, Edge)
-
-## 🚀 Início Rápido
-
-### 1. Configurar Supabase
-
-1. Acesse [https://app.supabase.com](https://app.supabase.com) e crie um novo projeto
-2. Vá para **SQL Editor** e execute o arquivo `SUPABASE_SCHEMA.sql`
-3. Copie a **Project URL** e a **anon public key** em **Settings → API**
-
-### 2. Configurar Cloudinary
-
-1. Acesse [https://cloudinary.com](https://cloudinary.com) e crie uma conta
-2. Vá para **Settings → Upload** e crie um novo **Upload Preset** com **Unsigned** ativado
-3. Copie o **Cloud Name** e o **Upload Preset**
-
-### 3. Configurar o Projeto
-
-1. Abra o arquivo `script.js`
-2. Procure pela seção **CONFIGURAÇÃO** (primeiras linhas)
-3. Substitua os valores:
-   ```javascript
-   const SUPABASE_URL = 'https://seu-projeto.supabase.co';
-   const SUPABASE_ANON_KEY = 'sua-chave-publica-aqui';
-   const CLOUDINARY_CLOUD_NAME = 'seu-cloud-name';
-   const CLOUDINARY_UPLOAD_PRESET = 'site-romantico-unsigned';
-   ```
-
-### 4. Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub chamado `site-romantico`
-2. Envie todos os arquivos para o repositório
-3. Vá para **Settings → Pages** e ative GitHub Pages
-4. Acesse a URL gerada (ex: `https://seu-usuario.github.io/site-romantico`)
-
-## 📂 Estrutura de Arquivos
-
-```
-site-romantico/
-├── index.html              # Página principal
-├── galeria.html            # Página de galeria
-├── admin.html              # Painel de administração
-├── surpresa.html           # Página de surpresa
-├── style.css               # Estilos globais
-├── script.js               # Lógica central (Supabase, Cloudinary, etc)
-├── manifest.json           # Configuração PWA
-├── sw.js                   # Service Worker para PWA
-├── CONFIGURACAO.md         # Guia de configuração detalhado
-├── SUPABASE_SCHEMA.sql     # Schema SQL do Supabase
-├── README.md               # Este arquivo
-└── pages/
-    ├── index.js            # Lógica da página inicial
-    ├── galeria.js          # Lógica da galeria
-    ├── admin.js            # Lógica da administração
-    └── surpresa.js         # Lógica da surpresa
-```
-
-## 🎯 Guia de Uso
-
-### Página Inicial (index.html)
-
-- **Contadores**: Exibem tempo juntos, tempo sem se ver e dias até o próximo encontro
-- **Slideshow**: Fotos mudam automaticamente a cada 5 segundos
-- **Recadinhos**: Mural com mensagens aprovadas
-- **Formulário**: Deixe um recadinho que será enviado para aprovação
-
-### Galeria (galeria.html)
-
-- **Grid de Fotos**: Todas as fotos em um layout responsivo
-- **Lightbox**: Clique em uma foto para visualizar em tela cheia
-- **Navegação**: Use as setas ou teclado (← →) para navegar
-
-### Administração (admin.html)
-
-**Login**: Na primeira vez, defina uma senha. Depois, use para fazer login.
-
-**Configurações**:
-- Nome do casal
-- Data de início do relacionamento
-- Última vez que se viram
-- Próximo encontro
-
-**Fotos**:
-- Upload de fotos para o Cloudinary
-- Listagem e remoção de fotos
-
-**Recadinhos**:
-- Aprovar recadinhos pendentes
-- Adicionar recadinhos próprios
-- Deletar recadinhos
-
-**Agenda**:
-- Adicionar datas especiais
-- Adicionar mensagens personalizadas
-- Deletar eventos
-
-**Backup**:
-- Exportar todos os dados em JSON
-- Importar dados de um backup anterior
-
-### Página de Surpresa (surpresa.html)
-
-- Exibe uma mensagem romântica personalizada
-- Mostra mensagem especial se for uma data da agenda
-- Animações com confete e corações flutuantes
-
-## 🔐 Segurança
-
-- **Senha de Admin**: Hash simples armazenado no localStorage (não é seguro para produção)
-- **RLS (Row Level Security)**: Ativado no Supabase para proteger dados
-- **Chave Pública**: A chave do Supabase é pública (conforme design)
-- **CORS**: Supabase permite requisições do GitHub Pages por padrão
-
-## 🌙 Tema Noturno
-
-- Clique no ícone 🌙 no header para alternar entre tema claro e escuro
-- A preferência é salva no localStorage
-- Todos os componentes são responsivos ao tema
-
-## 📱 PWA (Progressive Web App)
-
-- Instale como aplicativo no seu celular
-- Funciona offline (com cache de arquivos)
-- Atalhos rápidos para Galeria e Admin
-
-## 🛠️ Troubleshooting
-
-### "CORS error" ao acessar Supabase
-
-1. Vá para **Settings → API** no Supabase
-2. Procure por **CORS** e adicione sua URL do GitHub Pages
-
-### Fotos não aparecem
-
-1. Verifique se as fotos foram enviadas para o Cloudinary
-2. Confirme que a tabela `fotos` tem as URLs corretas
-3. Abra o console (F12) e procure por erros
-
-### Recadinhos não aparecem
-
-1. Confirme que foram marcados como `aprovado = true`
-2. Verifique as políticas de RLS
-
-### Senha não funciona
-
-1. Abra o console (F12)
-2. Vá para **Application → Local Storage**
-3. Delete `admin_password_hash`
-4. Recarregue e defina uma nova senha
-
-## 📞 Suporte
-
-Se encontrar problemas:
-
-1. Verifique o console do navegador (F12) para mensagens de erro
-2. Verifique os logs do Supabase em **Logs → API Logs**
-3. Consulte a documentação oficial:
-   - [Supabase Docs](https://supabase.com/docs)
-   - [Cloudinary Docs](https://cloudinary.com/documentation)
-   - [GitHub Pages Docs](https://docs.github.com/en/pages)
-
-## 📝 Licença
-
-Este projeto é de código aberto e pode ser usado livremente para fins pessoais.
-
-## 💝 Créditos
-
-Feito com ❤️ para celebrar o amor.
+**Stack:** TypeScript · HTML · CSS · Vite (multi-página, sem framework) · Node/Express · Supabase (Postgres) · Cloudinary · Web Push.
 
 ---
 
-**Aproveite seu site romântico! 💕**
+## Arquitetura
+
+```
+Navegador (Vite build)                Servidor Node (Express)                 Serviços
+┌──────────────────────┐  /api (cookie ┌──────────────────────────┐ service_role ┌───────────┐
+│ HTML + CSS + TS      │──HttpOnly)──▶ │ auth · perfis · validação│────────────▶ │ Supabase  │
+│ Service worker (PWA) │               │ rate limit · CSP · CSRF  │              └───────────┘
+│ Web Workers (compr.) │               │ assinatura de upload     │ api_secret   ┌───────────┐
+└─────────┬────────────┘               │ push (VAPID) · agendador │────────────▶ │Cloudinary │
+          │  upload direto, ASSINADO   └──────────────────────────┘              └───────────┘
+          └──────────────────────────────────────────────────────────────────────────▲
+```
+
+- **Nenhuma chave no front-end.** O navegador só conversa com `/api`. As chaves do Supabase (service_role),
+  do Cloudinary (api_secret) e a VAPID privada ficam apenas nas variáveis de ambiente do servidor.
+- As fotos sobem **direto do aparelho para o Cloudinary** (rápido, sem passar pelo servidor) usando uma
+  **assinatura temporária** emitida pelo servidor. Depois, o servidor **verifica a assinatura da resposta**
+  do Cloudinary antes de registrar a foto, então ninguém consegue cadastrar URLs arbitrárias.
+
+## Perfis de segurança
+
+| Perfil | Como entra | Pode |
+|---|---|---|
+| `guest` (visitante) | sem login | ver o site (se `SITE_PRIVATE=false`) e enviar recadinhos que **ficam pendentes** (máx. 5/hora) |
+| `partner` (o amor) | senha do amor | recadinhos publicados na hora, **enviar fotos**, receber notificações |
+| `admin` | senha de admin | tudo: configurações, moderação, exclusões, agenda, enviar notificações, backup |
+
+Com `SITE_PRIVATE=true`, nada aparece sem login.
+
+Outras proteções:
+- Sessão em cookie **HttpOnly + SameSite=Strict** (+ `Secure` em HTTPS) assinado com HMAC. Trocar a senha de um perfil invalida na hora todas as sessões dele.
+- Senhas guardadas só como hash **scrypt**.
+- CSRF bloqueado por verificação de `Origin`/`Sec-Fetch-Site`.
+- **CSP** estrita, HSTS, `X-Frame-Options: DENY` e `Permissions-Policy`.
+- Rate limit no login (10 erros a cada 15 min), na API e nos uploads.
+- Toda entrada é validada com zod, e nenhum conteúdo do usuário entra via `innerHTML` (anti-XSS).
+- **RLS** do Supabase fechado para `anon`/`authenticated` (veja `supabase/schema.sql`).
+
+---
+
+## Configuração (primeira vez)
+
+Requisitos: **Node 20.12+**.
+
+```bash
+npm install
+cp .env.example .env      # no Windows: copy .env.example .env
+npm run setup             # gera segredos + chaves VAPID e pede as senhas (salva só o hash)
+```
+
+### 1. Supabase
+1. Crie um projeto em <https://supabase.com>.
+2. **SQL Editor → New query →** cole `supabase/schema.sql` → **Run**. O script é idempotente e também migra o banco da v1, removendo as políticas antigas que deixavam qualquer pessoa apagar dados.
+3. **Settings → API**: copie a *Project URL* para `SUPABASE_URL` e a **service_role** key para `SUPABASE_SERVICE_ROLE_KEY`.
+
+### 2. Cloudinary
+1. **Dashboard → API Keys**: preencha `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` e `CLOUDINARY_API_SECRET`.
+2. Se existir o upload preset **unsigned** da versão antiga (`site-romantico-unsigned`), **apague-o**
+   (*Settings → Upload → Upload presets*). Ele permitia que qualquer pessoa enviasse arquivos para a sua conta.
+
+### 3. Rodar
+```bash
+npm run dev       # http://localhost:3000 (API + Vite com HMR na mesma porta)
+```
+
+Para testar no celular na mesma rede Wi-Fi, use `http://IP-DO-PC:3000` e ajuste `APP_URL` para esse endereço.
+Push e instalação exigem HTTPS fora do `localhost`; use o deploy para testar essas duas partes.
+
+---
+
+## Produção / deploy
+
+O site agora tem um servidor, então **não roda mais no GitHub Pages**: hospedagem estática não guarda segredos.
+Funciona em Render, Railway, Fly.io ou qualquer VPS com Node.
+
+```bash
+npm ci
+npm run build     # gera dist/public (site) + dist/server.js
+npm start         # node dist/server.js
+```
+
+Exemplo no **Render** (Web Service):
+- Build command: `npm ci && npm run build`
+- Start command: `npm start`
+- Variáveis: as mesmas do `.env`, com `APP_URL=https://seu-dominio` e `TRUST_PROXY=1`.
+
+**Lembretes automáticos em planos que "dormem":** crie um cron externo (por exemplo, cron-job.org) a cada 30 min:
+```
+POST https://seu-dominio/api/cron/tick
+Authorization: Bearer <CRON_SECRET>
+```
+O envio é idempotente: mesmo chamado várias vezes, cada lembrete sai uma vez só.
+
+---
+
+## Funcionalidades
+
+### Upload múltiplo (rápido)
+- Selecione ou arraste **até 60 fotos** por vez (configurável em `UPLOAD_MAX_FILES`). Colar com Ctrl+V também funciona.
+- Cada foto é **otimizada no próprio aparelho**, em Web Workers paralelos: redimensionada para 2560px, convertida para WebP/JPEG e com a orientação EXIF corrigida. Uma foto de celular de 4–12 MB costuma virar 0,4–1,5 MB, com upload até 10× mais rápido.
+- Vão **4 envios simultâneos**, com progresso por foto, novas tentativas automáticas com backoff, renovação da assinatura e opção de continuar em segundo plano. A tela não apaga durante o envio (Wake Lock).
+- As fotos são registradas em micro-lotes e aparecem na galeria **enquanto o resto ainda sobe**.
+- A galeria entrega miniaturas e versões otimizadas (`f_auto,q_auto`) via CDN do Cloudinary.
+
+### Notificações
+- **Push** (com o app fechado): recadinho novo, fotos novas, datas da agenda, mêsversário, aniversário de namoro e véspera/dia do reencontro. O admin também pode enviar uma notificação personalizada pelo painel.
+- Para ativar, toque no **sino** no topo. No **iPhone**, o push só funciona com o app instalado na tela de início (iOS 16.4+), e o site mostra o passo a passo.
+- **No app**: toasts elegantes para confirmações e erros.
+
+### PWA (instalável)
+- Ícone do coração na tela inicial, abre em tela cheia e funciona **offline**: o app fica em cache e a API e as fotos usam cache como reserva.
+- Quando uma versão nova é publicada, aparece o aviso "Atualizar agora".
+
+---
+
+## Scripts
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | servidor de desenvolvimento (API + Vite/HMR) |
+| `npm run build` | build de produção (site + servidor) |
+| `npm start` | inicia o build de produção |
+| `npm run check` | checagem de tipos (front, service worker e servidor) |
+| `npm test` | testes (senhas, sessões, assinaturas do Cloudinary, datas) |
+| `npm run setup` | completa o `.env` com segredos, VAPID e hashes de senha |
+| `npm run hash-password -- "senha"` | gera o hash de uma senha (para trocar a senha de um perfil) |
+| `npm run icons` | regenera os ícones PNG do app |
+
+## Estrutura
+
+```
+web/                  front-end (raiz do Vite)
+  *.html              páginas: index, galeria, admin, surpresa
+  partials/           cabeçalho, rodapé, ícones (incluídos no build)
+  public/             ícones do app, theme-init.js
+  src/core/           api, sessão, tema, toasts, diálogos, push, PWA, layout
+  src/upload/         compressão (Web Worker), fila de upload, painel
+  src/pages/          lógica de cada página
+  src/styles/         design system (tokens, base, componentes) + CSS por página
+  src/sw/sw.ts        service worker (cache offline + push)
+server/               API Express (segredos, perfis, validação, serviços)
+shared/types.ts       contrato da API (tipos compartilhados)
+supabase/schema.sql   schema + migração segura
+tests/                testes (vitest)
+legacy/               versão antiga, mantida só para consulta (pode apagar)
+```
+
+## Vindo da v1
+
+1. Rode `supabase/schema.sql`. Ele adiciona as colunas novas, fecha o RLS e mantém seus dados.
+2. Apague o upload preset unsigned do Cloudinary.
+3. Por precaução, **gere uma nova anon key** no Supabase (*Settings → API → Reset*), já que a antiga ficava pública no `script.js`. Com o schema novo ela já não dá acesso a nada, mas é boa higiene.
+4. Backups exportados pela v1 podem ser importados em **Painel → Backup**.
+5. A senha de admin agora é definida no servidor (`npm run setup`) e vale em qualquer aparelho. A senha antiga, que ficava no `localStorage`, deixa de existir.
