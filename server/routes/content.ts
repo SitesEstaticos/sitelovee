@@ -30,12 +30,6 @@ const configSchema = z.object({
   inicio_relacionamento: isoDate,
   ultima_vez_vistos: isoDate,
   proximo_encontro: isoDate,
-  mensagem_surpresa: z
-    .string()
-    .trim()
-    .max(1000)
-    .nullish()
-    .transform((s) => s || null),
 });
 
 contentRouter.put('/config', requireRole('admin'), async (req, res) => {

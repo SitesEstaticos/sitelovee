@@ -8,7 +8,11 @@ const AUDIENCE: Record<PushAudience, Role[]> = {
   all: ['guest', 'partner', 'admin'],
   members: ['partner', 'admin'],
   admins: ['admin'],
+  partners: ['partner'],
 };
+
+/** Público que corresponde a exatamente um perfil (ex.: destinatário de uma surpresa). */
+export const audienceOf = (role: 'admin' | 'partner'): PushAudience => (role === 'admin' ? 'admins' : 'partners');
 
 const vapidDetails = () => ({
   subject: env.VAPID_SUBJECT,

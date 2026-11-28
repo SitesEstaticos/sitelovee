@@ -1,5 +1,5 @@
 import { createClient, type PostgrestError } from '@supabase/supabase-js';
-import type { Autor, EventoAgenda, Recadinho, Role, SiteConfig } from '../../shared/types';
+import type { Autor, EventoAgenda, MemberRole, Recadinho, Role, SiteConfig, SurpresaEnviada, SurpresaRecebida } from '../../shared/types';
 import { env } from '../env';
 import { HttpError } from '../lib/http';
 
@@ -32,7 +32,7 @@ function checkMaybe<T>(r: Result<T>, what: string): T | null {
 
 /* ── Config ─────────────────────────────────────────────────────────────── */
 
-const CONFIG_COLS = 'nome_casal, inicio_relacionamento, ultima_vez_vistos, proximo_encontro, mensagem_surpresa';
+const CONFIG_COLS = 'nome_casal, inicio_relacionamento, ultima_vez_vistos, proximo_encontro';
 
 export async function getConfig(): Promise<SiteConfig> {
   const data = checkMaybe(await supabase.from('config').select(CONFIG_COLS).eq('id', 1).maybeSingle(), 'config');
@@ -42,7 +42,6 @@ export async function getConfig(): Promise<SiteConfig> {
       inicio_relacionamento: new Date().toISOString().slice(0, 10),
       ultima_vez_vistos: new Date().toISOString().slice(0, 10),
       proximo_encontro: new Date().toISOString().slice(0, 10),
-      mensagem_surpresa: null,
     }
   );
 }
@@ -141,6 +140,67 @@ export async function insertAgenda(e: Omit<EventoAgenda, 'id'>): Promise<EventoA
 
 export async function deleteAgenda(id: number): Promise<boolean> {
   return check(await supabase.from('agenda').delete().eq('id', id).select('id'), 'excluir evento').length > 0;
+}
+
+/* ── Surpresas direcionadas ─────────────────────────────────────────────
+ * Toda consulta filtra pelo perfil da sessão: o destinatário só lê o que é PARA ele
+ * (e já liberado), e o remetente só vê os metadados do que enviou — nunca a mensagem.
+ */
+
+const SURPRESA_RECEBIDA_COLS = 'id, titulo, mensagem, revelar_em, aberta_em, criado_em';
+const SURPRESA_ENVIADA_COLS = 'id, titulo, revelar_em, aberta_em, criado_em';
+
+export async function listSurprisesFor(para: MemberRole, today: string): Promise<SurpresaRecebida[]> {
+  return check(
+    await supabase
+      .from('surpresas')
+      .select(SURPRESA_RECEBIDA_COLS)
+      .eq('para', para)
+      .lte('revelar_em', today)
+      .order('revelar_em', { ascending: false })
+      .order('id', { ascending: false })
+      .limit(100),
+    'surpresas recebidas',
+  );
+}
+
+export async function listSurprisesFrom(de: MemberRole): Promise<SurpresaEnviada[]> {
+  return check(
+    await supabase.from('surpresas').select(SURPRESA_ENVIADA_COLS).eq('de', de).order('criado_em', { ascending: false }).limit(100),
+    'surpresas enviadas',
+  );
+}
+
+export async function insertSurprise(s: { de: MemberRole; para: MemberRole; titulo: string | null; mensagem: string; revelar_em: string }): Promise<SurpresaEnviada> {
+  return check(await supabase.from('surpresas').insert(s).select(SURPRESA_ENVIADA_COLS).single(), 'criar surpresa');
+}
+
+/** Marca como aberta (uma vez). Retorna quem enviou, ou null se não havia o que abrir. */
+export async function markSurpriseOpened(id: number, para: MemberRole, today: string): Promise<{ de: MemberRole; titulo: string | null } | null> {
+  return checkMaybe(
+    await supabase
+      .from('surpresas')
+      .update({ aberta_em: new Date().toISOString() })
+      .eq('id', id)
+      .eq('para', para)
+      .lte('revelar_em', today)
+      .is('aberta_em', null)
+      .select('de, titulo')
+      .maybeSingle(),
+    'abrir surpresa',
+  );
+}
+
+/** Só quem enviou pode cancelar, e só enquanto não foi aberta (depois, ela é de quem recebeu). */
+export async function deleteSurprise(id: number, de: MemberRole): Promise<boolean> {
+  return (
+    check(await supabase.from('surpresas').delete().eq('id', id).eq('de', de).is('aberta_em', null).select('id'), 'cancelar surpresa').length > 0
+  );
+}
+
+/** Surpresas liberadas hoje e ainda fechadas (lembrete push do dia). */
+export async function listSurprisesRevealedOn(date: string): Promise<{ id: number; para: MemberRole }[]> {
+  return check(await supabase.from('surpresas').select('id, para').eq('revelar_em', date).is('aberta_em', null), 'surpresas do dia');
 }
 
 /* ── Push subscriptions ─────────────────────────────────────────────────── */

@@ -1,64 +1,96 @@
 /* ==========================================================================
-   Página Surpresa — experiência em tela cheia
+   Página Surpresas — palco de revelação + composição + acompanhamento
    ========================================================================== */
 
-.surprise-page {
-  min-height: 100dvh;
-  padding: 0 !important;
+/* ── Palco (presente → revelação) ──────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(22rem, 55vh, 32rem);
+  display: grid;
+  border-radius: var(--radius-lg);
   color: #fff;
   background:
-    radial-gradient(40rem 30rem at 20% 10%, rgb(255 190 210 / 0.35), transparent 60%),
-    radial-gradient(40rem 30rem at 90% 90%, rgb(220 170 100 / 0.3), transparent 60%),
+    radial-gradient(36rem 26rem at 15% 0%, rgb(255 190 210 / 0.35), transparent 60%),
+    radial-gradient(36rem 26rem at 100% 100%, rgb(220 170 100 / 0.3), transparent 60%),
     linear-gradient(155deg, #3d0b1f 0%, #7d1d40 45%, #b4466a 100%);
-  overflow-x: hidden;
+  box-shadow: 0 30px 70px -30px rgb(61 11 31 / 0.6);
 }
 
-.hearts-canvas {
-  position: fixed;
+.stage__canvas {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
-.surprise {
-  position: relative;
-  z-index: 1;
-  min-height: 100dvh;
+.stage__inner {
   display: grid;
   place-items: center;
-  padding: calc(2rem + env(safe-area-inset-top)) 1.25rem calc(2rem + env(safe-area-inset-bottom));
-}
-
-.surprise__card {
-  width: min(100%, 40rem);
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem) clamp(1rem, 0.5rem + 3vw, 3rem);
   text-align: center;
 }
 
-.surprise__gift {
+.stage__loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgb(255 255 255 / 0.8);
+  font-weight: 600;
+}
+.stage__loading .spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.3);
+  border-top-color: #fff;
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Presente fechado */
+.gift {
   display: grid;
   justify-items: center;
-  gap: var(--space-4);
-  margin: 0 auto;
-  padding: var(--space-6);
+  gap: var(--space-3);
+  padding: var(--space-5);
   border: 0;
   background: none;
   color: #fff;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-size: 0.8rem;
+  cursor: pointer;
 }
-.surprise__gift .icon {
-  width: 7rem;
-  height: 7rem;
+.gift .icon {
+  width: clamp(5.5rem, 4rem + 6vw, 7.5rem);
+  height: clamp(5.5rem, 4rem + 6vw, 7.5rem);
   stroke-width: 1.1;
   filter: drop-shadow(0 12px 30px rgb(0 0 0 / 0.35));
   animation: wiggle 2.4s ease-in-out infinite;
 }
-.surprise__gift:hover .icon {
+.gift:hover .icon,
+.gift:focus-visible .icon {
   animation-duration: 0.9s;
+}
+.gift__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 1.3rem + 2vw, 2.6rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.gift__cta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffd9a8;
 }
 
 @keyframes wiggle {
@@ -78,8 +110,10 @@
   }
 }
 
-.surprise__content {
-  padding: clamp(2rem, 1.5rem + 3vw, 3.5rem) clamp(1.25rem, 1rem + 3vw, 3rem);
+/* Surpresa revelada */
+.reveal {
+  width: min(100%, 40rem);
+  padding: clamp(1.75rem, 1.25rem + 3vw, 3rem) clamp(1.25rem, 1rem + 3vw, 2.75rem);
   border-radius: var(--radius-lg);
   background: rgb(255 255 255 / 0.1);
   border: 1px solid rgb(255 255 255 / 0.22);
@@ -95,57 +129,192 @@
     filter: blur(6px);
   }
 }
+.reveal > * {
+  animation: rise 700ms var(--ease) both;
+}
+.reveal > :nth-child(2) {
+  animation-delay: 150ms;
+}
+.reveal > :nth-child(3) {
+  animation-delay: 450ms;
+}
+.reveal > :nth-child(4) {
+  animation-delay: 800ms;
+}
+.reveal > :nth-child(5) {
+  animation-delay: 1000ms;
+}
 
-.surprise__eyebrow {
+.reveal__eyebrow {
   color: #ffd9a8;
 }
-.surprise__title {
+.reveal__title {
   margin-top: var(--space-3);
-  font-size: clamp(2.6rem, 2rem + 4vw, 4.6rem);
+  color: #fff;
+  font-size: clamp(2.2rem, 1.7rem + 3vw, 3.8rem);
   font-style: italic;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
-.surprise__message {
+.reveal__message {
   margin-top: var(--space-5);
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 1.15rem + 1vw, 1.9rem);
+  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.8rem);
   line-height: 1.45;
   white-space: pre-line;
+  overflow-wrap: anywhere;
   color: rgb(255 255 255 / 0.95);
 }
-.surprise__sign {
+.reveal__sign {
   margin-top: var(--space-6);
   font-style: italic;
   color: rgb(255 255 255 / 0.8);
 }
-.surprise__sign span {
-  font-family: var(--font-display);
-  font-size: 1.3em;
-  font-weight: 600;
-}
-.surprise__back {
+.reveal__actions {
   margin-top: var(--space-6);
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.reveal__actions .btn {
   --btn-bg: #fff;
   --btn-fg: #7d1d40;
   --btn-border: transparent;
 }
-.surprise__back:hover {
-  --btn-bg: #fff4f7;
+.reveal__actions .btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: #fff;
+  --btn-border: rgb(255 255 255 / 0.4);
 }
 
-/* Revelação em cascata */
-.surprise__content > * {
-  animation: rise 700ms var(--ease) both;
+/* Nada novo */
+.stage-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 30rem;
 }
-.surprise__content > :nth-child(2) {
-  animation-delay: 150ms;
+.stage-empty > .icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  stroke-width: 1.2;
+  opacity: 0.7;
 }
-.surprise__content > :nth-child(3) {
-  animation-delay: 450ms;
+.stage-empty strong {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.15;
 }
-.surprise__content > :nth-child(4) {
-  animation-delay: 800ms;
+.stage-empty p {
+  color: rgb(255 255 255 / 0.8);
 }
-.surprise__content > :nth-child(5) {
-  animation-delay: 1000ms;
+.stage-empty .btn {
+  margin-top: var(--space-2);
+  --btn-bg: #fff;
+  --btn-fg: #7d1d40;
+  --btn-border: transparent;
+}
+
+/* ── Já abertas (releitura) ────────────────────────────────────────────── */
+
+.opened-list {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  padding: 0;
+  list-style: none;
+}
+.opened-card {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.opened-card:hover,
+.opened-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+.opened-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.opened-card__title .icon {
+  flex: none;
+  color: var(--primary);
+}
+.opened-card__meta {
+  font-size: 0.82rem;
+  color: var(--text-subtle);
+}
+
+/* ── Preparar + enviadas ───────────────────────────────────────────────── */
+
+.surprise-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+}
+.surprise-textarea {
+  min-height: 10rem;
+}
+#enviadas {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+#enviadas .list {
+  padding: 0;
+  list-style: none;
+}
+.sent-item__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.sent-item__icon[data-state='opened'] {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+.sent-item__icon[data-state='scheduled'] {
+  background: color-mix(in srgb, var(--warning) 15%, transparent);
+  color: var(--warning);
+}
+.sent-empty {
+  padding: var(--space-5) var(--space-2);
+  text-align: center;
+  color: var(--text-muted);
+}
+/* No celular a lista é compacta: o botão de cancelar fica na mesma linha. */
+#enviadas .list-item {
+  flex-wrap: nowrap;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+#enviadas .list-item__actions {
+  width: auto;
 }

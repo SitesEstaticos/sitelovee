@@ -12,6 +12,7 @@ import { authRouter } from './routes/auth';
 import { apiNotFound, contentRouter } from './routes/content';
 import { photosRouter } from './routes/photos';
 import { pushRouter } from './routes/push';
+import { surprisesRouter } from './routes/surprises';
 
 export function createApp({ dev }: { dev: boolean }): Express {
   const app = express();
@@ -61,6 +62,7 @@ export function createApp({ dev }: { dev: boolean }): Express {
   api.use('/auth', authRouter);
   api.use('/photos', photosRouter);
   api.use('/push', pushRouter);
+  api.use('/surprises', surprisesRouter);
   api.use('/admin', adminRouter);
   api.use('/cron', cronRouter);
   api.use('/', contentRouter);

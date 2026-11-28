@@ -28,7 +28,6 @@ export interface SiteConfig {
   inicio_relacionamento: string;
   ultima_vez_vistos: string;
   proximo_encontro: string;
-  mensagem_surpresa: string | null;
 }
 
 export type Autor = 'Amor' | 'Eu';
@@ -86,7 +85,38 @@ export interface UploadedAsset {
   format: string;
 }
 
-export type PushAudience = 'all' | 'members' | 'admins';
+/* ── Surpresas direcionadas ────────────────────────────────────────────── */
+
+/** Perfis que têm identidade própria (podem enviar e receber surpresas). */
+export type MemberRole = Exclude<Role, 'guest'>;
+
+/** Surpresa que EU recebi (só aparece a partir da data de revelação). */
+export interface SurpresaRecebida {
+  id: number;
+  titulo: string | null;
+  mensagem: string;
+  revelar_em: string;
+  aberta_em: string | null;
+  criado_em: string;
+}
+
+/** Surpresa que EU enviei: sem o conteúdo — quem envia não lê. */
+export interface SurpresaEnviada {
+  id: number;
+  titulo: string | null;
+  revelar_em: string;
+  aberta_em: string | null;
+  criado_em: string;
+}
+
+export interface SurpresasResponse {
+  /** Data de hoje (AAAA-MM-DD) no fuso do casal, segundo o servidor. */
+  hoje: string;
+  recebidas: SurpresaRecebida[];
+  enviadas: SurpresaEnviada[];
+}
+
+export type PushAudience = 'all' | 'members' | 'admins' | 'partners';
 
 export interface PushPayload {
   title: string;

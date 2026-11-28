@@ -3,30 +3,69 @@
   <head>
 <!-- @include head -->
     <link rel="stylesheet" href="/src/styles/surprise.css" />
-    <title>Uma surpresa para você ♥</title>
+    <title>Surpresas · Nosso Amor</title>
+    <meta name="description" content="Surpresas que só a pessoa amada consegue abrir." />
     <script type="module" src="/src/pages/surprise.ts"></script>
   </head>
-  <body data-page="surpresa" class="surprise-page">
-<!-- @include sprite -->
-    <canvas class="hearts-canvas" data-canvas aria-hidden="true"></canvas>
+  <body data-page="surpresa">
+<!-- @include header -->
 
-    <main id="main" class="surprise">
-      <div class="surprise__card" data-card>
-        <button class="surprise__gift" type="button" data-open aria-label="Abrir a surpresa">
-          <svg class="icon"><use href="#i-gift" /></svg>
-          <span>Toque para abrir</span>
-        </button>
+    <main id="main" class="container">
+      <section class="page-hero">
+        <span class="eyebrow">Surpresas</span>
+        <h1>Só para você</h1>
+        <p>O que o seu amor preparou aparece aqui, e só você consegue abrir.</p>
+      </section>
 
-        <div class="surprise__content" data-content hidden>
-          <span class="eyebrow surprise__eyebrow" data-eyebrow>Para você</span>
-          <h1 class="surprise__title" data-title>Surpresa!</h1>
-          <p class="surprise__message" data-message></p>
-          <p class="surprise__sign">Com todo o meu amor, <span data-couple-name></span></p>
-          <a class="btn btn--lg surprise__back" href="/"><svg class="icon"><use href="#i-home" /></svg>Voltar ao início</a>
+      <!-- Palco: presente fechado → revelação -->
+      <section class="stage" aria-live="polite" aria-label="Sua surpresa">
+        <canvas class="stage__canvas" data-canvas aria-hidden="true"></canvas>
+        <div class="stage__inner" data-stage>
+          <div class="stage__loading"><span class="spinner" aria-hidden="true"></span>Procurando surpresas…</div>
         </div>
-      </div>
+      </section>
+
+      <section class="section" data-opened-section hidden>
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Guardadas</span>
+            <h2>Surpresas que você já abriu</h2>
+          </div>
+        </div>
+        <ul class="opened-list" data-opened></ul>
+      </section>
+
+      <section class="section surprise-grid" id="preparar">
+        <form class="card card--elevated" id="surprise-form" novalidate>
+          <h2 class="card__title"><svg class="icon"><use href="#i-gift" /></svg>Preparar uma surpresa</h2>
+          <p class="card__desc">
+            Só o seu amor vai conseguir ler. Depois de enviar, nem você vê o conteúdo: aparece só se ela já foi aberta.
+          </p>
+          <label class="field">
+            <span class="field__label">Título <span class="muted">(opcional)</span></span>
+            <input class="input" name="titulo" maxlength="120" placeholder="Ex.: Para ler quando sentir saudade" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="field__label">Mensagem</span>
+            <textarea class="textarea surprise-textarea" name="mensagem" maxlength="2000" required placeholder="Escreva algo que só vocês dois entendem…"></textarea>
+            <span class="field__hint"><span>Fica em segredo até ser aberta</span><span data-count>0/2000</span></span>
+          </label>
+          <label class="field">
+            <span class="field__label">Revelar em</span>
+            <input class="input" type="date" name="revelar_em" required />
+            <span class="field__hint"><span data-reveal-hint>Hoje: aparece na hora para o seu amor.</span></span>
+          </label>
+          <button class="btn btn--primary btn--lg btn--block" type="submit"><svg class="icon"><use href="#i-send" /></svg>Enviar surpresa</button>
+        </form>
+
+        <div class="card" id="enviadas">
+          <h2 class="card__title"><svg class="icon"><use href="#i-lock" /></svg>Enviadas por você</h2>
+          <p class="card__desc">Você acompanha se já foi aberta, mas o conteúdo fica em segredo.</p>
+          <ul class="list" data-sent aria-live="polite"></ul>
+        </div>
+      </section>
     </main>
 
-    <div class="toasts" role="region" aria-label="Notificações" aria-live="polite"></div>
+<!-- @include footer -->
   </body>
 </html>

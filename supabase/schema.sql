@@ -73,6 +73,20 @@ CREATE TABLE IF NOT EXISTS public.notificacoes_enviadas (
   enviado_em  TIMESTAMPTZ DEFAULT now()
 );
 
+-- Surpresas direcionadas: quem envia (de) NÃO consegue ler; só o destinatário (para),
+-- e só a partir da data de revelação. O servidor aplica essas regras em toda consulta.
+CREATE TABLE IF NOT EXISTS public.surpresas (
+  id          BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+  de          VARCHAR(10) NOT NULL CHECK (de   IN ('partner', 'admin')),
+  para        VARCHAR(10) NOT NULL CHECK (para IN ('partner', 'admin')),
+  titulo      VARCHAR(120),
+  mensagem    TEXT NOT NULL CHECK (char_length(mensagem) BETWEEN 1 AND 2000),
+  revelar_em  DATE NOT NULL DEFAULT CURRENT_DATE,
+  aberta_em   TIMESTAMPTZ,
+  criado_em   TIMESTAMPTZ DEFAULT now(),
+  CHECK (de <> para)
+);
+
 -- ── 2. Índices ──────────────────────────────────────────────────────────────
 
 CREATE INDEX IF NOT EXISTS idx_recadinhos_aprovado_criado ON public.recadinhos (aprovado, criado_em DESC);
@@ -80,6 +94,8 @@ CREATE INDEX IF NOT EXISTS idx_fotos_criado_em           ON public.fotos (criado
 CREATE UNIQUE INDEX IF NOT EXISTS idx_fotos_public_id    ON public.fotos (public_id) WHERE public_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_agenda_data               ON public.agenda (data);
 CREATE INDEX IF NOT EXISTS idx_push_role                 ON public.push_subscriptions (role);
+CREATE INDEX IF NOT EXISTS idx_surpresas_para            ON public.surpresas (para, revelar_em DESC);
+CREATE INDEX IF NOT EXISTS idx_surpresas_de              ON public.surpresas (de, criado_em DESC);
 
 -- ── 3. Segurança: RLS ligado, políticas públicas da v1 removidas ────────────
 
@@ -89,6 +105,7 @@ ALTER TABLE public.fotos                  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.agenda                 ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.push_subscriptions     ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.notificacoes_enviadas  ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.surpresas              ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "config_read_public"        ON public.config;
 DROP POLICY IF EXISTS "config_update_public"      ON public.config;
@@ -106,7 +123,7 @@ DROP POLICY IF EXISTS "agenda_delete_public"      ON public.agenda;
 -- Defesa extra: retira privilégios diretos dos papéis públicos da API REST.
 -- (service_role ignora RLS e continua com acesso total — usado só pelo servidor.)
 REVOKE ALL ON public.config, public.recadinhos, public.fotos, public.agenda,
-              public.push_subscriptions, public.notificacoes_enviadas
+              public.push_subscriptions, public.notificacoes_enviadas, public.surpresas
   FROM anon, authenticated;
 
 -- ── 4. Dados iniciais ───────────────────────────────────────────────────────
@@ -114,6 +131,14 @@ REVOKE ALL ON public.config, public.recadinhos, public.fotos, public.agenda,
 INSERT INTO public.config (id, nome_casal, inicio_relacionamento, ultima_vez_vistos, proximo_encontro)
 VALUES (1, 'Nosso Amor', CURRENT_DATE, CURRENT_DATE, CURRENT_DATE + INTERVAL '7 days')
 ON CONFLICT (id) DO NOTHING;
+
+-- v2.4: a antiga "mensagem da página Surpresa" (visível para todos) vira uma surpresa
+-- do admin para o amor. Roda uma única vez: depois o campo antigo fica vazio.
+INSERT INTO public.surpresas (de, para, titulo, mensagem)
+SELECT 'admin', 'partner', 'Surpresa!', left(mensagem_surpresa, 2000)
+FROM public.config
+WHERE id = 1 AND nullif(trim(mensagem_surpresa), '') IS NOT NULL;
+UPDATE public.config SET mensagem_surpresa = NULL WHERE id = 1 AND mensagem_surpresa IS NOT NULL;
 
 -- Limpeza periódica opcional (rode quando quiser):
 -- DELETE FROM public.notificacoes_enviadas WHERE enviado_em < now() - INTERVAL '120 days';

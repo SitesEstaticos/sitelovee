@@ -32,7 +32,6 @@ const backupSchema = z.object({
       inicio_relacionamento: date,
       ultima_vez_vistos: date,
       proximo_encontro: date,
-      mensagem_surpresa: z.string().max(1000).nullish(),
     })
     .nullish(),
   recadinhos: z
@@ -66,7 +65,7 @@ const backupSchema = z.object({
 adminRouter.post('/backup', requireRole('admin'), async (req, res) => {
   const data = parse(backupSchema, req.body);
 
-  if (data.config) await db.updateConfig({ ...data.config, mensagem_surpresa: data.config.mensagem_surpresa ?? null });
+  if (data.config) await db.updateConfig(data.config); // backups antigos com mensagem_surpresa: o campo é ignorado
 
   // Evita duplicar fotos já cadastradas.
   const existing = new Set((await db.dumpAll()).fotos.map((f) => f.url));

@@ -1,7 +1,8 @@
 import { env } from '../env';
 import { addDays, localNow, monthsBetween } from '../lib/dates';
 import * as db from './db';
-import { notify } from './push';
+import type { PushAudience } from '../../shared/types';
+import { audienceOf, notify } from './push';
 
 /**
  * Lembretes automáticos. Cada notificação tem uma chave única registrada no banco
@@ -14,18 +15,32 @@ interface Reminder {
   title: string;
   body: string;
   url: string;
+  /** Padrão: todos os aparelhos inscritos. */
+  audience?: PushAudience;
 }
 
 export async function buildReminders(today: string): Promise<Reminder[]> {
-  const [config, events] = await Promise.all([db.getConfig(), db.listAgendaOn(today)]);
+  const [config, events, surprises] = await Promise.all([db.getConfig(), db.listAgendaOn(today), db.listSurprisesRevealedOn(today)]);
   const out: Reminder[] = [];
 
   for (const e of events) {
     out.push({
       key: `agenda:${e.id}:${today}`,
       title: `Hoje é dia especial: ${e.titulo} 💝`,
-      body: e.mensagem ?? 'Abra para ver a surpresa que preparei para você.',
+      body: e.mensagem ?? 'Hoje é um dia especial para nós dois.',
+      url: '/#datas',
+    });
+  }
+
+  // Surpresas agendadas: avisa SÓ o destinatário, sem revelar o conteúdo na tela de bloqueio.
+  // Mesma chave usada na criação → nunca notifica duas vezes a mesma surpresa.
+  for (const s of surprises) {
+    out.push({
+      key: `surpresa:${s.id}`,
+      title: 'Chegou uma surpresa para você 🎁',
+      body: 'Alguém especial preparou algo só para você. Toque para abrir.',
       url: '/surpresa',
+      audience: audienceOf(s.para),
     });
   }
 
@@ -38,7 +53,7 @@ export async function buildReminders(today: string): Promise<Reminder[]> {
         key: `aniversario:${today}`,
         title: `Feliz ${years} ${years === 1 ? 'ano' : 'anos'} de namoro! 🥂`,
         body: `${config.nome_casal} — hoje celebramos mais um ano da nossa história.`,
-        url: '/surpresa',
+        url: '/',
       });
     } else if (months > 0) {
       out.push({
@@ -71,7 +86,7 @@ export async function runScheduledChecks(now = new Date(), { ignoreHour = false 
 
   for (const r of await buildReminders(date)) {
     if (await db.claimNotificationKey(r.key)) {
-      await notify('all', { title: r.title, body: r.body, url: r.url, tag: r.key.split(':')[0] });
+      await notify(r.audience ?? 'all', { title: r.title, body: r.body, url: r.url, tag: r.key.split(':')[0] });
       sent.push(r.key);
     }
   }
